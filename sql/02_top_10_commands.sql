@@ -1,236 +1,380 @@
-/*
-PROJECT: SQL Basics Refresher
-RUN: Execute sql/01_setup_database_and_tables.sql first.
-TIP: Run one lesson section at a time and inspect the Results grid.
-*/
 USE SQL_Basics_Refresher;
 GO
 
-/* LESSON 1 — SELECT: choose columns */
+/* ======================
+	LESSON 1 EXERCISES:SELECT
+==============================  */
+
+
 SELECT FirstName, LastName
 FROM dbo.Members;
-GO
 
-SELECT MemberID, FirstName, LastName, DateOfBirth, StateCode
+SELECT *
 FROM dbo.Members;
-GO
 
-/* LESSON 2 — WHERE: filter rows */
-SELECT MemberID, FirstName, LastName, StateCode
+SELECT MemberID, FirstName
+FROM dbo.Members;
+
+SELECT MemberID, FirstName, StateCode
+FROM dbo.Members;
+
+/* ======================
+	LESSON 2 EXERCISES:WHERE
+==============================  */
+
+
+SELECT
+	MemberID,
+	FirstName,
+	LastName,
+	StateCode
 FROM dbo.Members
 WHERE StateCode = 'NY';
-GO
 
 SELECT *
 FROM dbo.Members
 WHERE StateCode = 'NY'
-  AND FirstName = 'Jordan';
-GO
+AND FirstName = 'Jordan';
 
 SELECT *
 FROM dbo.Members
 WHERE StateCode = 'NY'
-   OR StateCode = 'NJ';
-GO
+OR StateCode = 'NJ';
 
--- Parentheses make the intended AND/OR logic explicit.
 SELECT *
 FROM dbo.Members
 WHERE StateCode = 'NY'
-  AND (FirstName = 'Jordan' OR FirstName = 'Quinn');
+AND 
+(
+	FirstName = 'Jordan' 
+	OR FirstName = 'Quinn'
+);
+
+
+/* ======================
+	LESSON 3 EXERCISES:ORDER BY
+==============================  */
+
+USE SQL_Basics_Refresher;
 GO
 
-/* LESSON 3 — ORDER BY: sort rows */
-SELECT ClaimID, MemberID, ServiceDate, ClaimAmount, ClaimStatus
+SELECT
+	ClaimID,
+	MemberID,
+	ServiceDate,
+	ClaimAmount,
+	ClaimStatus
 FROM dbo.Claims
-ORDER BY ServiceDate ASC;
-GO
 
-SELECT ClaimID, MemberID, ServiceDate, ClaimAmount, ClaimStatus
+ORDER BY ServiceDate ASC;
+
+SELECT
+	ClaimID,
+	MemberID,
+	ServiceDate,
+	ClaimAmount,
+	ClaimStatus
 FROM dbo.Claims
 ORDER BY ServiceDate DESC;
-GO
 
--- Sort by claim amount from highest to lowest.
-SELECT ClaimID, MemberID, ClaimAmount, ClaimStatus
+SELECT
+	ClaimID,
+	MemberID,
+	ClaimAmount,
+	ClaimStatus
 FROM dbo.Claims
 ORDER BY ClaimAmount DESC;
-GO
 
--- Multiple sort keys: amount first, then service date.
-SELECT ClaimID, MemberID, ServiceDate, ClaimAmount, ClaimStatus
+SELECT
+	ClaimID,
+	MemberID,
+	ClaimStatus,
+	ClaimAmount
+FROM dbo.Claims
+ORDER BY
+	ClaimStatus ASC,
+	ClaimAmount DESC;
+
+
+SELECT
+	ClaimID,
+	MemberID,
+	ServiceDate,
+	ClaimAmount,
+	ClaimStatus
 FROM dbo.Claims
 ORDER BY ClaimAmount DESC, ServiceDate DESC;
-GO
 
-/* LESSON 4 — DISTINCT: return unique values */
+
+SELECT
+    ClaimID,
+    MemberID,
+    ClaimAmount
+FROM dbo.Claims
+ORDER BY ClaimAmount DESC;
+
+
+/* ======================
+	LESSON 4 EXERCISES:DISTINCT
+==============================  */
+
 SELECT DISTINCT StateCode
 FROM dbo.Members
 ORDER BY StateCode ASC;
-GO
 
 SELECT DISTINCT ClaimStatus
-FROM dbo.Claims
-ORDER BY ClaimStatus;
-GO
+FROM dbo.Claims;
 
 SELECT DISTINCT ProviderType
 FROM dbo.Providers
 ORDER BY ProviderType;
-GO
 
--- DISTINCT applies to the combination of all selected columns.
-SELECT DISTINCT StateCode, FirstName
-FROM dbo.Members
-ORDER BY StateCode, FirstName;
-GO
+SELECT DISTINCT StateCode,FirstName
+FROM dbo.Members;
 
-/* LESSON 5 — TOP: limit the number of returned rows */
-SELECT TOP (5) *
+
+/* ======================
+	LESSON 5 EXERCISES:TOP
+==============================  */
+
+SELECT TOP 5*
 FROM dbo.Claims;
-GO
 
--- TOP with ORDER BY returns the five highest claim amounts.
-SELECT TOP (5)
-    ClaimID,
-    MemberID,
-    ClaimAmount,
-    ClaimStatus
+
+SELECT TOP 5
+	ClaimID,
+	MemberID,
+	ClaimAmount,
+	ClaimStatus
 FROM dbo.Claims
 ORDER BY ClaimAmount DESC;
-GO
 
--- Three most recent claims.
-SELECT TOP (3)
-    ClaimID,
-    MemberID,
-    ServiceDate,
-    ClaimStatus
+
+SELECT TOP 3
+	ClaimID,
+	MemberID,
+	ServiceDate,
+	ClaimStatus
 FROM dbo.Claims
 ORDER BY ServiceDate DESC;
-GO
 
-/* LESSON 6 — AGGREGATE FUNCTIONS */
-SELECT COUNT(*) AS TotalClaims
+/* ======================
+	LESSON 6 EXERCISES:AGGREGATE FUNCTIONS
+==============================  */
+
+SELECT COUNT (*) AS TotalClaims
 FROM dbo.Claims;
-GO
 
 SELECT SUM(ClaimAmount) AS TotalClaimAmount
 FROM dbo.Claims;
-GO
+
 
 SELECT AVG(ClaimAmount) AS AverageClaimAmount
 FROM dbo.Claims;
-GO
 
 SELECT
-    MIN(ClaimAmount) AS LowestClaim,
-    MAX(ClaimAmount) AS HighestClaim
+	MIN(ClaimAmount) AS LowestClaim,
+	MAX(ClaimAmount) AS HighestClaim
+
 FROM dbo.Claims;
-GO
 
-SELECT
-    COUNT(*) AS TotalClaims,
-    SUM(ClaimAmount) AS TotalClaimAmount
-FROM dbo.Claims;
-GO
+SELECT 
+   COUNT(*) AS TotalClaims,   
+   SUM(ClaimAmount) AS TotalClaimAmount
+FROM dbo.Claims;    
 
-/* LESSON 7 — GROUP BY: summarize rows by category */
-SELECT
-    ClaimStatus,
-    COUNT(*) AS TotalClaims
+
+/* ======================
+	LESSON 7 EXERCISES:GROUP BY
+==============================  */
+
+SELECT 
+	ClaimStatus,
+	Count(*) AS TotalClaims
 FROM dbo.Claims
 GROUP BY ClaimStatus;
-GO
 
 SELECT
-    ClaimStatus,
-    SUM(ClaimAmount) AS TotalAmount
+	ClaimStatus,
+	SUM(ClaimAmount) AS TotalAmount
 FROM dbo.Claims
 GROUP BY ClaimStatus;
-GO
 
-SELECT
-    ClaimStatus,
-    COUNT(*) AS TotalClaims,
-    SUM(ClaimAmount) AS TotalAmount,
-    AVG(ClaimAmount) AS AverageAmount
+SELECT 
+	ClaimStatus,
+	COUNT(*) AS TotalClaims,
+	SUM(ClaimAmount) AS TotalAmount,
+	AVG (ClaimAmount) AS AverageAmount
 FROM dbo.Claims
 GROUP BY ClaimStatus
 ORDER BY TotalClaims DESC;
-GO
-
-/* LESSON 8 — HAVING: filter grouped results */
-SELECT
-    ClaimStatus,
-    COUNT(*) AS TotalClaims
-FROM dbo.Claims
-GROUP BY ClaimStatus
-HAVING COUNT(*) > 3;
-GO
 
 SELECT
-    ClaimStatus,
-    SUM(ClaimAmount) AS TotalAmount
+          COUNT(*) AS TotalClaims,
+          SUM(ClaimAmount) AS TotalDollarAmount
 FROM dbo.Claims
 GROUP BY ClaimStatus
-HAVING SUM(ClaimAmount) > 500;
-GO
+ORDER BY TotalClaims DESC;
+
 
 SELECT
     ClaimStatus,
     COUNT(*) AS TotalClaims,
-    SUM(ClaimAmount) AS TotalAmount
+    SUM(ClaimAmount) AS TotalDollarAmount
 FROM dbo.Claims
-WHERE ServiceDate >= '2025-01-01'
-  AND ServiceDate < '2026-01-01'
+GROUP BY ClaimStatus
+ORDER BY TotalClaims DESC;
+
+
+/* ======================
+	LESSON 8 EXERCISES:HAVING
+==============================  */
+
+SELECT
+	ClaimStatus,
+	COUNT(*) AS TotalClaims
+
+FROM dbo.Claims
 GROUP BY ClaimStatus
 HAVING COUNT(*) > 3;
-GO
 
-/* LESSON 9 — JOIN: combine related tables */
--- Members joined to Claims using MemberID.
 SELECT
-    m.MemberID,
-    m.FirstName,
-    m.LastName,
-    c.ClaimID,
-    c.ClaimAmount,
-    c.ClaimStatus
+	ClaimStatus,
+	SUM(ClaimAmount) AS TotalAmount
+FROM dbo.Claims
+GROUP BY ClaimStatus
+HAVING SUM(ClaimAmount) > 500;
+
+SELECT
+	ClaimStatus,
+	COUNT(*) AS TotalClaims,
+	SUM(ClaimAmount) AS TotalAmount
+FROM dbo.Claims
+WHERE ServiceDate >= '2025-01-01'
+	AND ServiceDate < '2026-01-01'
+GROUP BY ClaimStatus
+HAVING COUNT(*) >3;
+
+/* ======================
+	LESSON 9 EXERCISES:JOIN
+==============================  */
+
+SELECT
+	m.MemberID,
+	m.FirstName,
+	m.LastName,
+	c.ClaimID,
+	c.ClaimAmount,
+	c.ClaimStatus
 FROM dbo.Members AS m
 INNER JOIN dbo.Claims AS c
-    ON m.MemberID = c.MemberID;
-GO
+	ON m.MemberID = c.MemberID;
 
--- Filter the joined result to one member.
 SELECT
-    m.FirstName,
-    m.LastName,
-    c.ClaimID,
-    c.ClaimAmount,
-    c.ClaimStatus
+	m.FirstName,
+	m.LastName,
+	c.ClaimID,
+	c.ClaimAmount,
+	c.ClaimStatus
+
 FROM dbo.Members AS m
 INNER JOIN dbo.Claims AS c
-    ON m.MemberID = c.MemberID
+	ON m.MemberID = c.MemberID
 WHERE m.FirstName = 'Jordan';
-GO
 
--- Three-table JOIN: Members + Claims + Providers.
-SELECT
-    m.FirstName,
-    m.LastName,
-    c.ClaimID,
-    c.ClaimAmount,
-    c.ClaimStatus,
-    p.ProviderName,
-    p.ProviderType
+SELECT 
+	m.FirstName,
+	m.LastName,
+	c.ClaimID,
+	c.ClaimAmount,
+	c.ClaimStatus,
+	p.ProviderName,
+	p.ProviderType
 FROM dbo.Members AS m
 INNER JOIN dbo.Claims AS c
-    ON m.MemberID = c.MemberID
+	ON m.MemberID = c.MemberID
 INNER JOIN dbo.Providers AS p
-    ON c.ProviderID = p.ProviderID;
+	ON c.ProviderID = p.ProviderID;
+
+	/* ======================
+	LESSON 10 EXERCISES:INSERT, UPDATE AND DELETE
+==============================  */
+
+INSERT INTO dbo.Members
+	(MemberID, FirstName, LastName, DateOfBirth,StateCode)
+VALUES
+	(1011, 'Chris', 'Anderson', '1995-06-15', 'NY');
+
+SELECT *
+FROM dbo.Members
+WHERE MemberID = 1011;
+
+UPDATE dbo.Members
+SET StateCode = 'NJ'
+WHERE MemberID = 1011;
+
+SELECT *
+FROM dbo.Members
+WHERE MemberID = 1011;
+
+
+DELETE FROM dbo.Members
+WHERE MemberID = 1011;
+
+SELECT *
+FROM dbo.Members
+WHERE MemberID = 1011;
+
+BEGIN TRANSACTION;
+
+INSERT INTO dbo.Members
+	(MemberID, FirstName, LastName, DateOfBirth, StateCode)
+VALUES
+	(1012, 'Jamie', 'Morgan', '1992-04-20', 'CT');
+
+UPDATE dbo.Members
+SET StateCode = 'NY'
+WHERE MemberID = 1012;
+
+SELECT *
+FROM dbo.Members
+WHERE MemberID = 1012;
+
+ROLLBACK TRANSACTION;
+
+SELECT *
+FROM dbo.Members
+WHERE MemberID =1012;
+
+
+USE SQL_Basics_Refresher;
 GO
 
-/* LESSON 10 — INSERT, UPDATE, DELETE
-   See 03_lesson_10_dml_and_transactions.sql for the full safe exercise.
-*/
+BEGIN TRANSACTION;
+
+INSERT INTO dbo.Members
+    (MemberID, FirstName, LastName, DateOfBirth, StateCode)
+VALUES
+    (1013, 'Alex', 'Morgan', '1993-08-12', 'CT');
+
+UPDATE dbo.Members
+SET StateCode = 'NY'
+WHERE MemberID = 1013;
+
+-- Verify the changes before rollback
+SELECT *
+FROM dbo.Members
+WHERE MemberID = 1013;
+
+-- Undo the changes
+ROLLBACK TRANSACTION;
+
+-- Verify the record no longer exists
+SELECT *
+FROM dbo.Members
+WHERE MemberID = 1013;
+
+
+SELECT *
+FROM dbo.Members
+WHERE MemberID = 1013;
