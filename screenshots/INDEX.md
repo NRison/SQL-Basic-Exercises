@@ -1,0 +1,53 @@
+# Screenshot Index
+
+| Project image | Captured screenshot | Lesson grouping |
+|---|---|---|
+| `lesson-01-01.png` | `Screenshot 2026-12-16 132156.webp` | 01 |
+| `lesson-01-02.png` | `Screenshot 2026-12-16 135004.webp` | 01 |
+| `lesson-01-03.png` | `Screenshot 2026-12-16 135248.webp` | 01 |
+| `lesson-01-04.png` | `Screenshot 2026-12-16 135305.webp` | 01 |
+| `lesson-01-05.png` | `Screenshot 2026-12-16 135520.webp` | 01 |
+| `lesson-02-06.png` | `Screenshot 2026-12-16 140140.webp` | 02 |
+| `lesson-02-07.png` | `Screenshot 2026-12-16 142206.webp` | 02 |
+| `lesson-02-08.png` | `Screenshot 2026-12-16 142333.webp` | 02 |
+| `lesson-02-09.png` | `Screenshot 2026-12-16 143348.webp` | 02 |
+| `lesson-02-10.png` | `Screenshot 2026-12-16 143800.webp` | 02 |
+| `lesson-02-11.png` | `Screenshot 2026-12-16 144420.webp` | 02 |
+| `lesson-03-12.png` | `Screenshot 2026-12-16 151402.webp` | 03 |
+| `lesson-03-13.png` | `Screenshot 2026-12-16 151834.webp` | 03 |
+| `lesson-03-14.png` | `Screenshot 2026-12-16 152142.webp` | 03 |
+| `lesson-03-15.png` | `Screenshot 2026-12-16 200244.webp` | 03 |
+| `lesson-03-16.png` | `Screenshot 2026-12-16 201043.webp` | 03 |
+| `lesson-03-17.png` | `Screenshot 2026-12-16 202947.webp` | 03 |
+| `lesson-03-18.png` | `Screenshot 2026-12-16 203135.webp` | 03 |
+| `lesson-04-19.png` | `Screenshot 2026-12-16 210524.webp` | 04 |
+| `lesson-04-20.png` | `Screenshot 2026-12-16 210823.webp` | 04 |
+| `lesson-04-21.png` | `Screenshot 2026-12-16 211001.webp` | 04 |
+| `lesson-04-22.png` | `Screenshot 2026-12-16 211139.webp` | 04 |
+| `lesson-05-23.png` | `Screenshot 2026-12-16 211523.webp` | 05 |
+| `lesson-05-24.png` | `Screenshot 2026-12-16 211758.webp` | 05 |
+| `lesson-05-25.png` | `Screenshot 2026-12-16 212116.webp` | 05 |
+| `lesson-06-26.png` | `Screenshot 2026-12-16 213545.webp` | 06 |
+| `lesson-06-27.png` | `Screenshot 2026-12-16 213758.webp` | 06 |
+| `lesson-06-28.png` | `Screenshot 2026-12-16 214049.webp` | 06 |
+| `lesson-06-29.png` | `Screenshot 2026-12-16 215611.webp` | 06 |
+| `lesson-06-30.png` | `Screenshot 2026-12-16 220136.webp` | 06 |
+| `lesson-07-08-31.png` | `Screenshot 2026-12-16 225149.webp` | 07-08 |
+| `lesson-07-08-32.png` | `Screenshot 2026-12-16 225556.webp` | 07-08 |
+| `lesson-07-08-33.png` | `Screenshot 2026-12-16 230007.webp` | 07-08 |
+| `lesson-07-08-34.png` | `Screenshot 2026-12-16 230614.webp` | 07-08 |
+| `lesson-07-08-35.png` | `Screenshot 2026-12-16 230843.webp` | 07-08 |
+| `lesson-07-08-36.png` | `Screenshot 2026-12-17 001839.webp` | 07-08 |
+| `lesson-07-08-37.png` | `Screenshot 2026-12-17 002049.webp` | 07-08 |
+| `lesson-07-08-38.png` | `Screenshot 2026-12-17 002428.webp` | 07-08 |
+| `lesson-09-39.png` | `Screenshot 2026-12-17 004327.webp` | 09 |
+| `lesson-09-40.png` | `Screenshot 2026-12-17 004622.webp` | 09 |
+| `lesson-09-41.png` | `Screenshot 2026-12-17 005152.webp` | 09 |
+| `lesson-09-42.png` | `Screenshot 2026-12-17 005222.webp` | 09 |
+| `lesson-10-43.png` | `Screenshot 2026-12-17 011221.webp` | 10 |
+| `lesson-10-44.png` | `Screenshot 2026-12-17 011608.webp` | 10 |
+| `lesson-10-45.png` | `Screenshot 2026-12-17 011821.webp` | 10 |
+| `lesson-10-46.png` | `Screenshot 2026-12-17 012607.webp` | 10 |
+| `lesson-10-47.png` | `Screenshot 2026-12-17 012641.webp` | 10 |
+| `lesson-10-48.png` | `Screenshot 2026-12-17 013050.webp` | 10 |
+| `lesson-10-49.png` | `Screenshot 2026-12-17 013205.webp` | 10 |
